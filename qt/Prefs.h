@@ -112,6 +112,7 @@ public:
         DHT_ENABLED,
         UTP_ENABLED,
         LPD_ENABLED,
+        STEALTH_ENABLED,
         PORT_FORWARDING,
         PREALLOCATION,
         RATIO,

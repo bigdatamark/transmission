@@ -1942,6 +1942,11 @@ char const* sessionSet(tr_session* session, tr_variant* args_in, tr_variant* /*a
         tr_sessionSetLPDEnabled(session, val);
     }
 
+    if (auto val = bool{}; tr_variantDictFindBool(args_in, TR_KEY_stealth_enabled, &val))
+    {
+        tr_sessionSetStealthEnabled(session, val);
+    }
+
     if (auto val = bool{}; tr_variantDictFindBool(args_in, TR_KEY_peer_port_random_on_start, &val))
     {
         tr_sessionSetPeerPortRandomOnStart(session, val);
@@ -2221,6 +2226,10 @@ void addSessionField(tr_session const* s, tr_variant* d, tr_quark key)
 
     case TR_KEY_lpd_enabled:
         tr_variantDictAddBool(d, key, s->allowsLPD());
+        break;
+
+    case TR_KEY_stealth_enabled:
+        tr_variantDictAddBool(d, key, s->allowsStealth());
         break;
 
     case TR_KEY_peer_port:
